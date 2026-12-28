@@ -1,0 +1,7 @@
+before ['4.2.7', 20261228185016, 'idle', '']
+found and downloaded, 3s ['4.2.7', 20261228185016, 'ready', '4.2.8'] []
+closed the ordinary way
+replaced after 5s
+after ['4.2.8', 20261228191306, 'idle', ''] ['Keep me']
+and now ['4.2.8', 20261228191306, 'current', '']
+ok

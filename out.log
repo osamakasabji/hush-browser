@@ -1,0 +1,24 @@
+[2593] Sandbox: CanCreateUserNamespace() unshare(CLONE_NEWPID): EPERM
+1798486088597	Marionette	INFO	Listening on port 2828
+JavaScript warning: moz-src:///browser/components/search/SearchUIUtils.sys.mjs, line 110: unreachable code after return statement
+1798486092702	Marionette	INFO	Stopped listening on port 2828
+Done. Hush is in your applications menu. You can delete the folder you ran this from.
+[2895] Sandbox: CanCreateUserNamespace() unshare(CLONE_NEWPID): EPERM
+1798486106947	Marionette	INFO	Listening on port 2828
+JavaScript warning: moz-src:///browser/components/search/SearchUIUtils.sys.mjs, line 110: unreachable code after return statement
+1798486108225	Marionette	INFO	Stopped listening on port 2828
+JavaScript warning: moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/lib/csstree/css-tree.js, line 12: Script terminated by timeout at:
+al/<@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/lib/csstree/css-tree.js:12:808
+Eo/<@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/lib/csstree/css-tree.js:12:5378
+astFromRaw@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/js/static-filtering-parser.js:3489:27
+compileSelector@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/js/static-filtering-parser.js:3455:28
+compile@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/js/static-filtering-parser.js:3441:29
+parseExtPatternCosmetic@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/js/static-filtering-parser.js:2641:47
+parseExtPattern@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/js/static-filtering-parser.js:2423:21
+parseExt@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/js/static-filtering-parser.js:2318:27
+parseFilter@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/js/static-filtering-parser.js:1111:38
+parseRaw@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/js/static-filtering-parser.js:1077:38
+parse@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/js/static-filtering-parser.js:972:43
+µb.compileFilters@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/js/storage.js:1111:16
+µb.getCompiledFilterList@moz-extension://2be56a22-8506-4864-9bb4-edcaf877ab04/js/storage.js:1037:34
+

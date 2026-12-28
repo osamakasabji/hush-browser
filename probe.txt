@@ -1,0 +1,12 @@
+RegisterHotKey ALT +Tab: 0 error 1409
+RegisterHotKey ALT+SHIFT +Tab: 0 error 1409
+RegisterHotKey ALT norepeat +Tab: 0 error 1409
+['failed', []]
+Traceback (most recent call last):
+  File "D:\a\hush-browser\hush-browser\probe\p.py", line 26, in <module>
+    for l in m.js(S): print(l)
+             ~~~~^^^
+  File "<string>", line 39, in js
+  File "<string>", line 35, in c
+  File "<string>", line 28, in _r
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host

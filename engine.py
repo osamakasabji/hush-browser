@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gets the official Firefox release from Mozilla, and checks that Mozilla signed it.
    engine.py latest                      the newest release
-   engine.py get <version> <win|lin|mac> <folder>   unpacks it (mac: needs a Mac)"""
+   engine.py get <version> <win|lin|mac> <folder>   unpacks it"""
 import sys,json,urllib.request,urllib.parse,subprocess,hashlib,os,tempfile,shutil
 A='https://archive.mozilla.org/pub/firefox/releases/'; KEY='14F26682D0916CDD81E37B6D61B7B526D98F0353'  # Mozilla Software Releases
 def get(u,to=None):
@@ -25,5 +25,9 @@ print('verified',name,have); shutil.rmtree(out,ignore_errors=True)
 if plat=='win': subprocess.run(['7z','x','-y','-o'+t+'/x',p],check=True,stdout=subprocess.DEVNULL); shutil.move(t+'/x/core',out)
 elif plat=='lin': os.mkdir(t+'/x'); subprocess.run(['tar','-xJf',p,'-C',t+'/x'],check=True); shutil.move(t+'/x/firefox',out)
 else:
-    subprocess.run(['hdiutil','attach','-nobrowse','-readonly','-mountpoint',t+'/m',p],check=True,stdout=subprocess.DEVNULL)
-    subprocess.run(['codesign','--verify','--deep','--strict',t+'/m/Firefox.app'],check=True); subprocess.run(['cp','-R',t+'/m/Firefox.app',out],check=True); subprocess.run(['hdiutil','detach',t+'/m'],stdout=subprocess.DEVNULL); subprocess.run(['xattr','-cr',out])
+    subprocess.run(['7z','x','-y','-o'+t+'/x',p],check=True,stdout=subprocess.DEVNULL); a=[os.path.join(r,d) for r,ds,_ in os.walk(t+'/x') for d in ds if d=='Firefox.app'][0]
+    for r,_,fs in os.walk(a+'/Contents'): # programs lose their "may run" mark on the way out of the image
+        for f in fs:
+            if ':' in f: os.remove(os.path.join(r,f)); continue  # the image's hidden attributes
+            if open(os.path.join(r,f),'rb').read(4) in (b'\xca\xfe\xba\xbe',b'\xcf\xfa\xed\xfe'): os.chmod(os.path.join(r,f),0o755)
+    shutil.move(a,out)

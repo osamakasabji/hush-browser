@@ -36,7 +36,7 @@ export const WrenUpdate = {
     this.last = Date.now(); if (this.state === "ready" && !(await IOUtils.exists(this.path))) this.next = null; const home = this.home(), was = this.state; if (was !== "ready") this.set("checking");
     try {
       const feed = P.getStringPref("wren.update.url", FEED), r = await fetch(feed, { cache: "no-store", credentials: "omit" }); if (!r.ok) throw new Error("HTTP " + r.status);
-      const m = await r.json(), f = m[KEY]; if (!/^\d{14}$/.test(m.stamp) || !f || !/^[0-9a-f]{64}$/.test(f.sha256) || !/^[\w.-]+$/.test(f.file)) throw new Error("the update list is not readable");
+      const m = await r.json(), f = m[KEY]; if (/^\d{14}$/.test(m.stamp) && !f) return this.set("current"); /* not out for this system yet */ if (!/^\d{14}$/.test(m.stamp) || !/^[0-9a-f]{64}$/.test(f.sha256) || !/^[\w.-]+$/.test(f.file)) throw new Error("the update list is not readable");
       if (Number(m.stamp) <= this.stamp) { this.next = null; await IOUtils.remove(this.dir, { recursive: true, ignoreAbsent: true }); P.clearUserPref("wren.update.tries"); return this.set("current"); }
       if (this.next?.stamp === m.stamp && this.state === "ready") return; this.next = m; if (!home || P.getIntPref("wren.update.tries", 0) > 2) return this.set("manual");
       const url = new URL(f.url, feed); if (url.protocol !== "https:" && !P.prefHasUserValue("wren.update.url")) throw new Error("not https");

@@ -14,7 +14,6 @@ var Wren = {
     const menu = document.getElementById("PanelUI-menu-button"); menu.addEventListener("mousedown", (e) => { if (e.button || (this.MAC && e.ctrlKey)) return; e.preventDefault(); e.stopImmediatePropagation(); this.show("menu"); }, true); menu.addEventListener("keypress", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopImmediatePropagation(); this.show("menu"); } }, true);
     document.getElementById("contentAreaContextMenu").addEventListener("popupshowing", (e) => this.pageMenu(e));
     this.ring = document.createElement("i"); this.ring.id = "wren-ring"; this.ring.append(document.createElement("i")); document.getElementById("wren-downloads")?.append(this.ring);
-    for (const e of ["activate", "deactivate"]) addEventListener(e, (x) => { if (x.target === window) setTimeout(() => this.core.keys(), 0); }); for (const e of ["TabOpen", "TabClose", "TabShow", "TabHide"]) gBrowser.tabContainer.addEventListener(e, () => setTimeout(() => this.core.keys(), 0)); this.core.keys();
     this.tips(); this.tabMenu(); this.barMenus(); this.refresh(); this.downloadsChanged(); requestIdleCallback(() => this.panel(), { timeout: 4000 });
   },
   later() { if (!this.soon) this.soon = requestAnimationFrame(() => { this.soon = 0; this.refresh(); }); },

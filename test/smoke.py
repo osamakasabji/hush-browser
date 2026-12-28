@@ -18,8 +18,8 @@ class M:
         end=time.time()+wait
         while True:
             try: s.s=socket.create_connection(('127.0.0.1',2828),timeout=3); s.s.settimeout(90); s.n=0; s._r(); s.c('WebDriver:NewSession',{'capabilities':{'alwaysMatch':{'unhandledPromptBehavior':'ignore'}}}); break
-            except (OSError,EOFError):
-                if time.time()>end: raise Exception('Hush did not start')
+            except Exception as e: # also a first start that is just handing over to a second one
+                if time.time()>end: raise Exception(f'Hush did not start ({e})')
                 time.sleep(1)
         s.c('Marionette:SetContext',{'value':'chrome'}); s.c('WebDriver:SetTimeouts',{'script':60000}); s.wait('return !!window.Wren?.core?.windows?.size',40)
     def _r(s):
@@ -89,13 +89,8 @@ if not E.get('NO_SITES'):
 def _():
     m.js('await PlacesUtils.bookmarks.insert({parentGuid:PlacesUtils.bookmarks.toolbarGuid,url:"https://a.example/",title:"Keep me"}); await Wren.core.pwAdd([{url:"https://a.example",u:"sam@x",p:"secret"}]); await Wren.core.set({k:"theme",v:"dark"}); await Wren.core.set({k:"restore",v:true}); Wren.own("settings")')
     m.wait('return /Update by itself/.test(gBrowser.contentDocument?.body.textContent)'); assert m.js(MINE)==WANT,m.js(MINE); m.pic('settings'); m.js('await Wren.show("menu"); await new Promise(r=>setTimeout(r,800)); Wren.hide()'); return m.js('const i=await ChromeUtils.requestProcInfo(); return Math.round((i.memory+i.children.reduce((a,c)=>a+c.memory,0))/1048576)+" MB, "+i.children.length+" processes"')
-if W:
-    @test('Alt+Tab, pressed for real')
-    def _():
-        import ctypes; k=ctypes.windll.user32.keybd_event; m.js('window.focus()'); time.sleep(1); m.js('Wren.core.keys()'); st=m.js('const {WrenKeys:K}=ChromeUtils.importESModule("resource:///modules/WrenKeys.sys.mjs"); return [K.state,K.held,!!Services.focus.activeWindow]'); a=m.js('return gBrowser.tabs.indexOf(gBrowser.selectedTab)')
-        k(0x12,0,0,0); time.sleep(.1); k(9,0,0,0); time.sleep(.1); k(9,0,2,0); time.sleep(.1); k(0x12,0,2,0); time.sleep(1); b=m.js('return gBrowser.tabs.indexOf(gBrowser.selectedTab)'); say('   keys:',st,'tab before and after:',a,b); assert a!=b,'the tab did not change'
 @test('no errors from Hush itself')
-def _(): e=m.js('return Services.console.getMessageArray().map(x=>x.message||String(x)).filter(x=>/wren|hush/i.test(x)&&/error/i.test(x)&&!/moz-extension|https?:/.test(x)).map(x=>x.slice(0,300))'); assert not e,e
+def _(): e=m.js('return [...Services.console.getMessageArray().map(x=>x.message||String(x)),...Cc["@mozilla.org/consoleAPI-storage;1"].getService(Ci.nsIConsoleAPIStorage).getEvents().filter(e=>e.level==="error").map(e=>(e.arguments||[]).map(a=>String(a?.message||a)).join(" "))].filter(x=>/^(Wren|Hush) /.test(x)||(/wren|hush/i.test(x)&&/error/i.test(x)&&!/moz-extension|https?:/.test(x))).map(x=>x.slice(0,300))'); assert not e,e
 @test('updates itself and opens again')
 def _():
     global m; b=open(pkg,'rb').read(); name=os.path.basename(pkg); man=json.dumps({'version':'99.0.0','engine':eng,'stamp':'99990101000000',kind:{'file':name,'url':name,'size':len(b),'sha256':hashlib.sha256(b).hexdigest()}}).encode()

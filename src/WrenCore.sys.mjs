@@ -4,7 +4,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
   PlacesUtils: "resource://gre/modules/PlacesUtils.sys.mjs", Downloads: "resource://gre/modules/Downloads.sys.mjs", DownloadHistory: "resource://gre/modules/DownloadHistory.sys.mjs", AddonManager: "resource://gre/modules/AddonManager.sys.mjs",
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs", BookmarkHTMLUtils: "resource://gre/modules/BookmarkHTMLUtils.sys.mjs", Sanitizer: "resource:///modules/Sanitizer.sys.mjs", FileUtils: "resource://gre/modules/FileUtils.sys.mjs",
 });
-ChromeUtils.defineESModuleGetters(lazy, { WrenTranslate: "resource:///modules/WrenTranslate.sys.mjs", WrenKeys: "resource:///modules/WrenKeys.sys.mjs", WrenUpdate: "resource:///modules/WrenUpdate.sys.mjs" });
+ChromeUtils.defineESModuleGetters(lazy, { WrenTranslate: "resource:///modules/WrenTranslate.sys.mjs", WrenUpdate: "resource:///modules/WrenUpdate.sys.mjs" });
 const P = Services.prefs, UBO = "uBlock0@raymondhill.net";
 const web = (u) => /^https?:/.test(u || "");
 export const TEAMS = /^https:\/\/teams\.(microsoft\.com|live\.com|cloud\.microsoft)\//;
@@ -23,7 +23,7 @@ export const WrenCore = {
     this.sleeper = Cc["@mozilla.org/timer;1"].createInstance(Ci.nsITimer); this.sleeper.initWithCallback(() => this.sleep(), 60000, Ci.nsITimer.TYPE_REPEATING_SLACK);
     if (P.getIntPref("wren.version", 0) < 33) { const to = P.getStringPref("wren.translate.to", ""); if (to && !P.getStringPref("browser.translations.mostRecentTargetLanguages", "")) P.setStringPref("browser.translations.mostRecentTargetLanguages", to === "zh-CN" ? "zh-Hans" : to); P.clearUserPref("wren.translate.to"); P.setIntPref("wren.version", 33); if (P.getIntPref("wren.sleep", 0) === 30) P.clearUserPref("wren.sleep"); } // tabs no longer go to sleep on a timer unless you ask for it
     if (P.getIntPref("wren.version", 0) < 34) { for (const h of ["teams.microsoft.com", "teams.live.com", "teams.cloud.microsoft"]) Services.perms.addFromPrincipal(Services.scriptSecurityManager.createContentPrincipal(Services.io.newURI("https://" + h), {}), "autoplay-media", Services.perms.ALLOW_ACTION); P.setIntPref("wren.version", 34); } // so a call in Teams can ring
-    if (Services.appinfo.OS === "WINNT") { lazy.WrenKeys.go = (back) => Services.wm.getMostRecentBrowserWindow()?.Wren.turn(back); P.addObserver("wren.alttab", () => this.keys()); }
+    for (const k of P.getChildList("wren.alttab.")) P.clearUserPref(k);
     this.extensions();
     if (P.getIntPref("wren.version", 0) < 35) { for (const k of P.getChildList("wren.weather.")) P.clearUserPref(k); P.setIntPref("wren.version", 35); }
     const drm = () => { if (bool("media.eme.enabled")) P.setBoolPref("media.gmp-widevinecdm.allow-chromium-update", true); else P.clearUserPref("media.gmp-widevinecdm.allow-chromium-update"); }; drm(); P.addObserver("media.eme.enabled", drm); // Google is contacted for the video component only after you switch protected video on
@@ -41,8 +41,6 @@ export const WrenCore = {
   letters() { if (Services.appinfo.OS !== "WINNT") return; const D = P.getDefaultBranch(""), [c, g] = this.LETTERS[P.getStringPref("wren.text", "linux")] || this.LETTERS.linux; D.setIntPref("gfx.font_rendering.cleartype_params.enhanced_contrast", c); D.setIntPref("gfx.font_rendering.cleartype_params.gamma", g); },
   theme() { const t = P.getStringPref("wren.theme", "system"); if (t === "system") P.clearUserPref("ui.systemUsesDarkTheme"); else P.setIntPref("ui.systemUsesDarkTheme", t === "dark" ? 1 : 0); },
 
-  /* ---- Alt+Tab, on Windows ---- */
-  keys() { if (Services.appinfo.OS !== "WINNT" && !P.getBoolPref("wren.test.keys", false)) return; const w = Services.focus.activeWindow, want = bool("wren.alttab", true) && !!w?.gBrowser && w.gBrowser.visibleTabs.length > 1; if (want) lazy.WrenKeys.start(P.getStringPref("wren.test.user32", "user32.dll")); lazy.WrenKeys.hold(want); },
   get updater() { return lazy.WrenUpdate; },
   get translator() { return lazy.WrenTranslate; },
   /* ---- the button of an extension you add goes beside the shield, since Wren has no extensions menu ---- */
@@ -204,7 +202,7 @@ export const WrenCore = {
   async makeDefault() { if (Services.appinfo.OS === "Linux") { try { await this.xdg("set", "default-web-browser", "hush.desktop"); } catch (e) { console.error("Wren default:", e); } this.tell(); return; } if (Services.appinfo.OS === "WINNT") Cc["@mozilla.org/uriloader/external-protocol-service;1"].getService(Ci.nsIExternalProtocolService).loadURI(Services.io.newURI("ms-settings:defaultapps?registeredAppUser=Hush")); else try { this.shell.setDefaultBrowser(true); } catch (e) { console.error(e); } },
   async pageData(name) {
     if (name === "bookmarks") { const { folders, bookmarks } = await this.marks(); return { folders, bookmarks, from: [] }; } if (name === "history") return { history: await this.history(4000) }; if (name === "passwords") return this.pwList();
-    return { settings: await this.settings(), isDefault: await this.isDefault(), folder: await lazy.Downloads.getPreferredDownloadsDirectory(), win: Services.appinfo.OS === "WINNT", os: Services.appinfo.OS, keys: lazy.WrenKeys.state, trKey: lazy.WrenTranslate.hasKey, version: this.version, up: lazy.WrenUpdate.state, upNext: lazy.WrenUpdate.next?.version || "", engine: Services.appinfo.platformVersion };
+    return { settings: await this.settings(), isDefault: await this.isDefault(), folder: await lazy.Downloads.getPreferredDownloadsDirectory(), win: Services.appinfo.OS === "WINNT", os: Services.appinfo.OS, trKey: lazy.WrenTranslate.hasKey, version: this.version, up: lazy.WrenUpdate.state, upNext: lazy.WrenUpdate.next?.version || "", engine: Services.appinfo.platformVersion };
   },
   version: "@VERSION@",
   async pickFolder(win) { const f = await this.pick(win, "folder"); if (!f) return; P.setComplexValue("browser.download.dir", Ci.nsIFile, f); P.setIntPref("browser.download.folderList", 2); this.tell(); },

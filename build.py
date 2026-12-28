@@ -19,7 +19,7 @@ def edit(path,*subs):
 br,tk=W+'/br',W+'/tk'; content=br+'/chrome/browser/content'
 # --- interface
 shutil.copytree(src+'/wren',content+'/browser/wren'); open(br+'/modules/WrenCore.sys.mjs','w').write(open(src+'/WrenCore.sys.mjs').read().replace('@VERSION@',VERSION))
-[shutil.copy(src+'/'+f,br+'/modules/') for f in ('WrenPages.sys.mjs','WrenTranslate.sys.mjs','WrenKeys.sys.mjs','WrenMove.sys.mjs','WrenUpdate.sys.mjs')]
+[shutil.copy(src+'/'+f,br+'/modules/') for f in ('WrenPages.sys.mjs','WrenTranslate.sys.mjs','WrenMove.sys.mjs','WrenUpdate.sys.mjs')]
 G=[p for p in subprocess.run(['grep','-rlE','export (var|let|const) BrowserGlue|export function BrowserGlue|export class BrowserGlue',br,tk,'--include=BrowserGlue.sys.mjs'],capture_output=True,text=True).stdout.split()][0]; g=open(G).read(); open(G,'w').write('import "resource:///modules/WrenPages.sys.mjs";\n'+g)
 shutil.copy(src+'/wren/private.html',content+'/browser/aboutPrivateBrowsing.html')
 for f in glob.glob(src+'/actors/*'): shutil.copy(f,br+'/actors/')

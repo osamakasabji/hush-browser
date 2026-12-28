@@ -7,7 +7,6 @@ A small, private browser for Windows, macOS and Linux on Gecko, the engine of Fi
 - `src/wren/`: window (`wren.js`, `wren.css`), drop-down panels (`overlay.*`), settings, bookmarks, history and passwords (`page.*`), start page
 - `src/WrenCore.sys.mjs`: data, settings, downloads, passwords and the move from Hush 2
 - `src/WrenTranslate.sys.mjs`: translating a selection with Google, Microsoft or DeepL and your own key (off until you set one)
-- `src/WrenKeys.sys.mjs`: Alt+Tab between tabs on Windows
 - `src/actors/`: the word under the pointer (for Translate)
 - `src/wren.pref.js`: default settings
 - `build.py`, `jar.py`, `winexe.py`, `winres.js`: put it on top of an unpacked official build

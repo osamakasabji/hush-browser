@@ -1,0 +1,21 @@
+Dynamically enable window occlusion 0
+1798486088272	Marionette	INFO	Listening on port 2828
+JavaScript warning: moz-src:///browser/components/search/SearchUIUtils.sys.mjs, line 110: unreachable code after return statement
+[ERROR shell_windows::taskbar] Error checking whether the current app is pinned to the taskbar: GetExePaths(Os { code: 2, kind: NotFound, message: "The system cannot find the file specified." })
+[ERROR shell_windows::taskbar] Error checking whether the current app is pinned to the taskbar: GetExePaths(Os { code: 2, kind: NotFound, message: "The system cannot find the file specified." })
+1798486094453	Marionette	INFO	Stopped listening on port 2828
+Dynamically enable window occlusion 0
+1798486112444	Marionette	INFO	Listening on port 2828
+JavaScript warning: moz-src:///browser/components/search/SearchUIUtils.sys.mjs, line 110: unreachable code after return statement
+[ERROR shell_windows::taskbar] Error checking whether the current app is pinned to the taskbar: GetExePaths(Os { code: 2, kind: NotFound, message: "The system cannot find the file specified." })
+[ERROR shell_windows::taskbar] Error checking whether the current app is pinned to the taskbar: GetExePaths(Os { code: 2, kind: NotFound, message: "The system cannot find the file specified." })
+1798486113661	Marionette	INFO	Stopped listening on port 2828
+JavaScript warning: moz-extension://c36683f6-8b53-4766-b4d6-92bd0407b68f/js/static-filtering-parser.js, line 975: Script terminated by timeout at:
+astFromTemplate@moz-extension://c36683f6-8b53-4766-b4d6-92bd0407b68f/js/static-filtering-parser.js:975:20
+astFromTemplate@moz-extension://c36683f6-8b53-4766-b4d6-92bd0407b68f/js/static-filtering-parser.js:992:27
+astFromTemplate@moz-extension://c36683f6-8b53-4766-b4d6-92bd0407b68f/js/static-filtering-parser.js:992:27
+astFromTemplate@moz-extension://c36683f6-8b53-4766-b4d6-92bd0407b68f/js/static-filtering-parser.js:992:27
+parse@moz-extension://c36683f6-8b53-4766-b4d6-92bd0407b68f/js/static-filtering-parser.js:901:35
+µb.compileFilters@moz-extension://c36683f6-8b53-4766-b4d6-92bd0407b68f/js/storage.js:1111:16
+µb.getCompiledFilterList@moz-extension://c36683f6-8b53-4766-b4d6-92bd0407b68f/js/storage.js:1037:34
+

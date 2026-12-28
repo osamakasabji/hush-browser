@@ -42,7 +42,8 @@ if plat=='win': subprocess.run(['7z','x','-y','-o'+t+'/x',p],check=True,stdout=s
 elif plat=='lin': os.mkdir(t+'/x'); subprocess.run(['tar','-xJf',p,'-C',t+'/x'],check=True); shutil.move(t+'/x/firefox',out)
 else:
     raw(p,t+'/disk.img'); r=subprocess.run(['7z','x','-y','-o'+t+'/x',t+'/disk.img'],capture_output=True,text=True); print(r.stdout[-600:],r.stderr[-300:])
-    for f in [os.path.join(d,f) for d,_,fs in os.walk(t+'/x') for f in fs if f.endswith(('.hfs','.hfsx'))]: subprocess.run(['7z','x','-y','-o'+t+'/x/in',f],check=True,stdout=subprocess.DEVNULL)
+    f=max((os.path.join(d,f) for d,_,fs in os.walk(t+'/x') for f in fs),key=os.path.getsize); print(os.listdir(t+'/x'),f)
+    r=subprocess.run(['7z','x','-y','-o'+t+'/x/in',f],capture_output=True,text=True); print(r.stdout[-500:],r.stderr[-900:]); print([os.path.join(d,x)[len(t):] for d,ds,fs in os.walk(t+'/x/in') for x in ds+fs][:12])
     a=[os.path.join(r,d) for r,ds,_ in os.walk(t+'/x') for d in ds if d=='Firefox.app'][0]
     for r,_,fs in os.walk(a+'/Contents'): # programs lose their "may run" mark on the way out of the image
         for f in fs:

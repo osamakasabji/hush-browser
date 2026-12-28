@@ -1,0 +1,3 @@
+#aboutDialog { background: light-dark(#f7f8f7, #1a1c1b); color: light-dark(#1f2422, #e9edeb); }
+#aboutDialogContainer { display: flex; gap: 26px; align-items: center; padding: 30px 38px; font: message-box; line-height: 1.45; }
+#aboutDialogContainer h1 { margin: 0 0 2px; font-size: 24px; } #aboutDialogContainer p { margin: 0 0 12px; max-width: 36ch; } #aboutDialogContainer label { margin: 0; }

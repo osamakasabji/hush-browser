@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Gets the official Firefox release from Mozilla, and checks that Mozilla signed it.
+   engine.py latest                      the newest release
+   engine.py get <version> <win|lin|mac> <folder>   unpacks it (mac: needs a Mac)"""
+import sys,json,urllib.request,urllib.parse,subprocess,hashlib,os,tempfile,shutil
+A='https://archive.mozilla.org/pub/firefox/releases/'; KEY='14F26682D0916CDD81E37B6D61B7B526D98F0353'  # Mozilla Software Releases
+def get(u,to=None):
+    r=urllib.request.urlopen(urllib.request.Request(u,headers={'user-agent':'hush-build'}),timeout=300)
+    if not to: return r.read()
+    h=hashlib.sha256()
+    with open(to,'wb') as f:
+        while b:=r.read(1<<20): f.write(b); h.update(b)
+    return h.hexdigest()
+if sys.argv[1]=='latest': print(json.loads(get('https://product-details.mozilla.org/1.0/firefox_versions.json'))['LATEST_FIREFOX_VERSION']); sys.exit()
+v,plat,out=sys.argv[2:5]; name={'win':f'win64/en-US/Firefox Setup {v}.exe','lin':f'linux-x86_64/en-US/firefox-{v}.tar.xz','mac':f'mac/en-US/Firefox {v}.dmg'}[plat]
+t=tempfile.mkdtemp(); home=t+'/g'; os.mkdir(home,0o700); g=['gpg','--homedir',home,'--batch','--status-fd','1']
+for f,u in (('sums',A+v+'/SHA256SUMS'),('sums.asc',A+v+'/SHA256SUMS.asc'),('key',A+v+'/KEY')): open(f'{t}/{f}','wb').write(get(u))
+subprocess.run(g+['--import',t+'/key'],check=True,capture_output=True); r=subprocess.run(g+['--verify',t+'/sums.asc',t+'/sums'],capture_output=True,text=True)
+ok=[l.split() for l in r.stdout.splitlines() if 'VALIDSIG' in l]
+if r.returncode or not ok or ok[0][-1]!=KEY: raise SystemExit('Mozilla\'s signature does not check out:\n'+r.stdout+r.stderr)
+want=[l.split(None,1)[0] for l in open(t+'/sums') if l.rstrip('\n').split(None,1)[1]==name]; assert len(want)==1,name
+p=t+'/'+name.split('/')[-1].replace(' ','_'); have=get(A+v+'/'+urllib.parse.quote(name),p)
+if have!=want[0]: raise SystemExit('The download is not what Mozilla signed')
+print('verified',name,have); shutil.rmtree(out,ignore_errors=True)
+if plat=='win': subprocess.run(['7z','x','-y','-o'+t+'/x',p],check=True,stdout=subprocess.DEVNULL); shutil.move(t+'/x/core',out)
+elif plat=='lin': os.mkdir(t+'/x'); subprocess.run(['tar','-xJf',p,'-C',t+'/x'],check=True); shutil.move(t+'/x/firefox',out)
+else:
+    subprocess.run(['hdiutil','attach','-nobrowse','-readonly','-mountpoint',t+'/m',p],check=True,stdout=subprocess.DEVNULL)
+    subprocess.run(['codesign','--verify','--deep','--strict',t+'/m/Firefox.app'],check=True); subprocess.run(['cp','-R',t+'/m/Firefox.app',out],check=True); subprocess.run(['hdiutil','detach',t+'/m'],stdout=subprocess.DEVNULL); subprocess.run(['xattr','-cr',out])

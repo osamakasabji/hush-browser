@@ -1,0 +1,181 @@
+# Every day: is there a newer Firefox engine? If so, build Hush for Windows, macOS and Linux, use it on each of them, and publish it only when everything passes.
+# Hush itself then finds the new version (src/WrenUpdate.sys.mjs).
+name: Hush
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, setup]
+    paths-ignore: [README.md, last-release.json]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: hush-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      go: ${{ steps.p.outputs.go }}
+      engine: ${{ steps.p.outputs.engine }}
+      version: ${{ steps.p.outputs.version }}
+      stamp: ${{ steps.p.outputs.stamp }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          E=$(python3 engine.py latest)
+          L=$(python3 -c "import json;print(json.load(open('last-release.json'))['engine'])")
+          GO=true; if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$E" = "$L" ]; then GO=false; fi
+          echo "engine $E, last published $L, build: $GO"
+          { echo "go=$GO"; echo "engine=$E"; echo "version=4.2.$GITHUB_RUN_NUMBER"; echo "stamp=$(date -u +%Y%m%d%H%M%S)"; } >> "$GITHUB_OUTPUT"
+
+  engine-mac: # Mozilla's disk image can only be opened, and its signature checked, on a Mac
+    needs: plan
+    if: needs.plan.outputs.go == 'true'
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: which gpg || brew install gnupg
+      - run: python3 engine.py get "${{ needs.plan.outputs.engine }}" mac Firefox.app && tar -czf engine-mac.tgz Firefox.app
+      - uses: actions/upload-artifact@v4
+        with: { name: engine-mac, path: engine-mac.tgz, retention-days: 1, compression-level: 0 }
+
+  build:
+    needs: [plan, engine-mac]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      HUSH_VERSION: ${{ needs.plan.outputs.version }}
+      STAMP: ${{ needs.plan.outputs.stamp }}
+      E: ${{ needs.plan.outputs.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/download-artifact@v4
+        with: { name: engine-mac }
+      - name: Tools
+        run: |
+          mkdir -p report; exec > >(tee report/build.txt) 2>&1
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nsis p7zip-full librsvg2-bin imagemagick xvfb xdotool xcompmgr libgtk-3-0t64 libdbus-glib-1-2 libasound2t64 fonts-inter > /dev/null
+          pip install -q lief==1.0.0
+          npm install --silent --no-audit --no-fund
+          curl -fsSL -o /tmp/rc.tgz "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz"
+          mkdir -p /tmp/rc; tar -xzf /tmp/rc.tgz -C /tmp/rc --strip-components=1
+          echo "dab9a7465f96aba3c81e793775510f745b91a46b6418e89f7317b5d8fc7bcea2  /tmp/rc/rcodesign" | sha256sum -c
+          echo "RCODESIGN=/tmp/rc/rcodesign" >> "$GITHUB_ENV"
+      - name: Engine
+        run: |
+          exec > >(tee -a report/build.txt) 2>&1
+          python3 engine.py get "$E" win engine-win
+          python3 engine.py get "$E" lin engine-lin
+          tar -xzf engine-mac.tgz
+      - name: Linux
+        run: exec > >(tee -a report/build.txt) 2>&1; python3 build.py engine-lin out-lin lin
+      - name: Windows
+        run: |
+          exec > >(tee -a report/build.txt) 2>&1
+          mkdir -p dist; sh windows.sh engine-win "$PWD/dist/Hush-Setup.exe"; python3 checkdeps.py out-win
+      - name: Mac
+        run: exec > >(tee -a report/build.txt) 2>&1; mkdir -p out-mac; python3 build.py Firefox.app out-mac/Hush.app mac
+      - name: Pack
+        run: |
+          (cd out-mac && zip -qry ../dist/Hush-macOS.zip Hush.app)
+          mkdir -p pk; cp -a out-lin pk/hush; tar -C pk -cf - hush | xz -T0 -6 > dist/Hush-linux.tar.xz; ls -la dist
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist, retention-days: 5, compression-level: 0 }
+      - name: Use every feature
+        run: |
+          set -o pipefail
+          WREN_COMP=/usr/bin/xcompmgr python3 test/run.py out-lin report 2>&1 | tee report/features.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: report-features, path: report, retention-days: 5 }
+
+  try: # install it, use it, let it update itself
+    needs: [plan, build]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2025, file: Hush-Setup.exe }
+          - { os: macos-15, file: Hush-macOS.zip }
+          - { os: ubuntu-24.04, file: Hush-linux.tar.xz }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgtk-3-0t64 libdbus-glib-1-2 libasound2t64 > /dev/null
+          xvfb-run -a -s "-screen 0 1280x900x24" python test/smoke.py "dist/${{ matrix.file }}" "${{ needs.plan.outputs.version }}" "${{ needs.plan.outputs.engine }}" report
+      - if: runner.os != 'Linux'
+        shell: bash
+        env: { PYTHONUTF8: '1' }
+        run: python test/smoke.py "dist/${{ matrix.file }}" "${{ needs.plan.outputs.version }}" "${{ needs.plan.outputs.engine }}" report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'report-${{ runner.os }}', path: report, retention-days: 5 }
+
+  publish:
+    needs: [plan, build, try]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      V: ${{ needs.plan.outputs.version }}
+      E: ${{ needs.plan.outputs.engine }}
+      S: ${{ needs.plan.outputs.stamp }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - run: |
+          python3 - <<'P'
+          import json,os,hashlib
+          v,e,s=(os.environ[k] for k in 'VES'); o={'version':v,'engine':e,'stamp':s}
+          for k,f in (('win','Hush-Setup.exe'),('mac','Hush-macOS.zip'),('lin','Hush-linux.tar.xz')):
+              b=open('dist/'+f,'rb').read(); o[k]={'file':f,'size':len(b),'sha256':hashlib.sha256(b).hexdigest(),'url':f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/v{v}/{f}"}
+          json.dump(o,open('dist/latest.json','w'),indent=1); json.dump({'engine':e,'version':v,'stamp':s},open('last-release.json','w'))
+          P
+          gh release create "v$V" dist/* --target "$GITHUB_SHA" --title "Hush $V" --notes "Built on the Firefox $E engine. Windows: Hush-Setup.exe. Mac: Hush-macOS.zip. Linux: unpack Hush-linux.tar.xz and run install.sh."
+          gh release list --limit 50 --json tagName --jq '.[8:][].tagName' | while read -r t; do gh release delete "$t" --yes --cleanup-tag; done
+          git config user.name "Hush build"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add last-release.json; git commit -qm "Published Hush $V (engine $E)"; git pull -q --rebase origin main; git push -q origin HEAD:main
+
+  report: # what the tests said, with pictures, on the branch "report"
+    needs: [plan, build, try]
+    if: always() && needs.plan.outputs.go == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: 'report-*', path: r }
+      - env: { T: '${{ github.token }}' }
+        run: |
+          mkdir -p r; cd r
+          echo "Hush ${{ needs.plan.outputs.version }}, engine ${{ needs.plan.outputs.engine }}, build: ${{ needs.build.result }}, tests: ${{ needs.try.result }}, run $GITHUB_RUN_ID" | tee summary.txt
+          git init -q -b report; git config user.name "Hush build"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -qm "Test report"; git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" report
+
+  tell: # GitHub emails the owner about a new issue
+    needs: [plan, engine-mac, build, try, publish]
+    if: failure() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', E: '${{ needs.plan.outputs.engine }}' }
+        run: |
+          if [ -z "$(gh issue list --state open --search "could not be updated in:title" --json number --jq '.[].number')" ]; then
+            gh issue create --title "Hush could not be updated to engine $E" --assignee "$GITHUB_REPOSITORY_OWNER" --body "The new version did not pass, so nothing was published and Hush stays on the version you have. It needs a fix, because new engines carry security updates. Give this link to Claude: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID (the branch 'report' has the test results)."
+          fi

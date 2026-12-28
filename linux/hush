@@ -1,0 +1,5 @@
+#!/bin/sh
+# Starts Hush from wherever its folder is.
+here=$(dirname "$(readlink -f "$0")")
+export MOZ_APP_LAUNCHER="$here/hush"
+exec "$here/hush-bin" -app "$here/browser/application.ini" "$@"

@@ -1,0 +1,9 @@
+:root{color-scheme:light dark;--strip:light-dark(#dce3df,#121514);--bar:light-dark(#fff,#232826);--box:light-dark(#eef2f0,#161a18);--page:light-dark(#fff,#171a19);--lift:light-dark(#fff,#2c3230);--hover:light-dark(#ebf0ed,#323835);--ink:light-dark(#0f1412,#f3f6f4);--soft:light-dark(#46504b,#b3bdb8);--line:light-dark(#d5dcd8,#3a413e);--green:light-dark(#176545,#7fd0ab);--fill:light-dark(#176545,#7fd0ab);--onfill:light-dark(#fff,#0b1c14);--red:light-dark(#a82f24,#f5a196);font:12px/1.35 system-ui,"Segoe UI",sans-serif;color:var(--ink)}
+.priv{color-scheme:dark;--strip:#2b2536;--bar:#41394f;--box:#2e283a;--page:#1e1a26;--lift:#453c56;--hover:#534966;--ink:#efecf4;--soft:#c5bed2;--line:#54496a;--green:#8fd0b2}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;user-select:none;cursor:default}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;border-radius:6px;transition:background-color .1s}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--green);outline-offset:-1px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}svg.full{fill:currentColor}
+input::selection{background:light-dark(#b9dccb,#39644f)}[hidden]{display:none!important}.fav{width:16px;height:16px;flex:none;color:var(--soft)}
+
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}

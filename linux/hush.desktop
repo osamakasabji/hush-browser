@@ -1,0 +1,22 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Hush
+GenericName=Web Browser
+Comment=A small, private web browser
+Exec=@DIR@/hush %u
+Icon=hush
+Terminal=false
+StartupNotify=true
+StartupWMClass=hush
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;application/pdf;x-scheme-handler/http;x-scheme-handler/https;
+Actions=new-window;private;
+
+[Desktop Action new-window]
+Name=New window
+Exec=@DIR@/hush --new-window %u
+
+[Desktop Action private]
+Name=New private window
+Exec=@DIR@/hush --private-window %u

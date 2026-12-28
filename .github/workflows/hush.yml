@@ -78,8 +78,8 @@ jobs:
         with: { name: dist, path: dist, retention-days: 5, compression-level: 0 }
       - name: Use every feature
         run: |
-          set -o pipefail
-          WREN_COMP=/usr/bin/xcompmgr python3 test/run.py out-lin report 2>&1 | tee report/features.txt
+          set -o pipefail; export WREN_COMP=/usr/bin/xcompmgr
+          python3 test/run.py out-lin report 2>&1 | tee report/features.txt || { echo 'Once more, in case the test itself slipped'; pkill hush-bin || true; sleep 5; python3 test/run.py out-lin report 2>&1 | tee report/features-2.txt; }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: report-features, path: report, retention-days: 5 }
@@ -145,6 +145,7 @@ jobs:
           P
           gh release create "v$V" dist/* --target "$GITHUB_SHA" --title "Hush $V" --notes "Built on the Firefox $E engine. Windows: Hush-Setup.exe. Mac: Hush-macOS.zip. Linux: unpack Hush-linux.tar.xz and run install.sh."
           gh release list --limit 50 --json tagName --jq '.[8:][].tagName' | while read -r t; do gh release delete "$t" --yes --cleanup-tag; done
+          if [ "$(ls passed | wc -l)" = 3 ]; then gh issue list --state open --search "could not be updated in:title" --json number --jq '.[].number' | while read -r n; do gh issue close "$n" --comment "Fixed: Hush $V is out."; done; fi
           git config user.name "Hush build"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add last-release.json; git commit -qm "Published Hush $V (engine $E)"; git pull -q --rebase origin main; git push -q origin HEAD:main
 

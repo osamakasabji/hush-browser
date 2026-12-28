@@ -1,0 +1,54 @@
+# GitHub sometimes has no Mac free, and then a release goes out for Windows and Linux only. This tests the waiting Mac version later and adds it to that release.
+name: Mac catch-up
+on:
+  schedule:
+    - cron: '47 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/mac-late.yml]
+permissions: { contents: write, actions: read }
+concurrency: { group: mac-late }
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    outputs: { go: '${{ steps.l.outputs.go }}', version: '${{ steps.l.outputs.version }}', engine: '${{ steps.l.outputs.engine }}', run: '${{ steps.l.outputs.run }}' }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json; r=json.load(open('last-release.json')); [print(f'{k}={r.get(k,"")}') for k in ('version','engine','run')]
+          P
+          V=$(python3 -c "import json;print(json.load(open('last-release.json'))['version'])"); GO=false
+          if [ -n "$V" ] && ! gh release view "v$V" --json assets --jq '.assets[].name' | grep -q Hush-macOS.zip; then
+            R=$(python3 -c "import json;print(json.load(open('last-release.json')).get('run',''))")
+            if [ -n "$R" ] && [ "$(gh api "repos/$GH_REPO/actions/runs/$R/artifacts" --jq '[.artifacts[]|select(.name=="dist" and .expired==false)]|length')" = 1 ]; then GO=true; fi
+          fi
+          echo "go=$GO" >> "$GITHUB_OUTPUT"; echo "version $V, Mac still missing and available: $GO"
+  mac:
+    needs: look
+    if: needs.look.outputs.go == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env: { GH_TOKEN: '${{ github.token }}', V: '${{ needs.look.outputs.version }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist, run-id: '${{ needs.look.outputs.run }}', github-token: '${{ github.token }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: python test/smoke.py dist/Hush-macOS.zip "$V" "${{ needs.look.outputs.engine }}" report
+      - run: |
+          gh release download "v$V" -p latest.json -O latest.json
+          python3 - <<'P'
+          import json,os,hashlib
+          o=json.load(open('latest.json')); f='Hush-macOS.zip'; b=open('dist/'+f,'rb').read(); assert o['version']==os.environ['V']
+          o['mac']={'file':f,'size':len(b),'sha256':hashlib.sha256(b).hexdigest(),'url':f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/v{o['version']}/{f}"}
+          json.dump(o,open('latest.json','w'),indent=1)
+          P
+          gh release upload "v$V" dist/Hush-macOS.zip && gh release upload "v$V" latest.json --clobber
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: report-mac, path: report, retention-days: 5 }

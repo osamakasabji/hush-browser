@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, setup]
-    paths-ignore: [README.md, last-release.json]
+    paths-ignore: [README.md, last-release.json, .github/workflows/mac-late.yml]
 permissions:
   contents: write
   issues: write
@@ -141,11 +141,11 @@ jobs:
               if not os.path.exists(f'passed/passed-{n}.txt'): os.remove('dist/'+f); print(n,'did not pass, left out'); continue
               b=open('dist/'+f,'rb').read(); o[k]={'file':f,'size':len(b),'sha256':hashlib.sha256(b).hexdigest(),'url':f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/v{v}/{f}"}
           assert len(o)>3,'nothing passed'
-          json.dump(o,open('dist/latest.json','w'),indent=1); json.dump({'engine':e,'version':v,'stamp':s},open('last-release.json','w'))
+          json.dump(o,open('dist/latest.json','w'),indent=1); json.dump({'engine':e,'version':v,'stamp':s,'run':os.environ['GITHUB_RUN_ID']},open('last-release.json','w'))
           P
           gh release create "v$V" dist/* --target "$GITHUB_SHA" --title "Hush $V" --notes "Built on the Firefox $E engine. Windows: Hush-Setup.exe. Mac: Hush-macOS.zip. Linux: unpack Hush-linux.tar.xz and run install.sh."
           gh release list --limit 50 --json tagName --jq '.[8:][].tagName' | while read -r t; do gh release delete "$t" --yes --cleanup-tag; done
-          if [ "$(ls passed | wc -l)" = 3 ]; then gh issue list --state open --search "could not be updated in:title" --json number --jq '.[].number' | while read -r n; do gh issue close "$n" --comment "Fixed: Hush $V is out."; done; fi
+          if [ "${{ needs.try.result }}" != failure ]; then gh issue list --state open --search "could not be updated in:title" --json number --jq '.[].number' | while read -r n; do gh issue close "$n" --comment "Fixed: Hush $V is out."; done; fi
           git config user.name "Hush build"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add last-release.json; git commit -qm "Published Hush $V (engine $E)"; git pull -q --rebase origin main; git push -q origin HEAD:main
 

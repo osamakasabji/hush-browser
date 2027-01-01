@@ -75,6 +75,9 @@ m=None
 @test('installs and starts')
 def _():
     global m; install(pkg); m=M(); v=m.js('return [Wren.core.version,Services.appinfo.platformVersion,Services.appinfo.OS,navigator.userAgent,document.title,Wren.core.updater.home()]'); assert v[0]==ver and v[1]==eng,v; assert 'Firefox/'+eng.split('.')[0] in v[3],v; assert v[5],'cannot update itself from here'; return v
+if kind=='lin':
+    @test('the menu entry finds its icon')
+    def _(): f=[l[5:].strip() for l in open(H+'/.local/share/applications/hush.desktop') if l.startswith('Icon=')][0]; assert os.path.isfile(f),f; return f
 @test('the ad blocker runs')
 def _(): m.wait('const {AddonManager:A}=ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs"); return (await A.getAddonByID("uBlock0@raymondhill.net"))?.isActive',40)
 if not E.get('NO_SITES'):

@@ -17,7 +17,8 @@ mv "$to.new" "$to"; rm -rf "$to.old"
 ln -sf "$to/hush" "$HOME/.local/bin/hush"
 for n in 16 32 48 64 128 256; do mkdir -p "$data/icons/hicolor/${n}x$n/apps"; cp "$to/icons/$n.png" "$data/icons/hicolor/${n}x$n/apps/hush.png"; done
 mkdir -p "$data/icons/hicolor/scalable/apps"; cp "$to/icons/hush.svg" "$data/icons/hicolor/scalable/apps/hush.svg"
-sed "s|@DIR@|$to|g" "$to/hush.desktop" > "$data/applications/hush.desktop"
+# The full path to the icon: some desktops, COSMIC for one, do not notice a new icon by name until the next sign-in
+sed -e "s|@DIR@|$to|g" -e "s|^Icon=.*|Icon=$to/icons/256.png|" "$to/hush.desktop" > "$data/applications/hush.desktop"
 # Hush was called Wren before 4.0: take the old program out. Its data stays, and Hush goes on using it.
 if [ -d "$HOME/.local/opt/wren" ]; then
   old=$(xdg-settings get default-web-browser 2>/dev/null || true)

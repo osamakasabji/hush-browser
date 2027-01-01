@@ -1,0 +1,9 @@
+ok   installs and starts (9s) ['4.2.13', '162.0.2', 'Linux', 'Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0', 'Hush', '/home/runner/.local/opt/hush']
+ok   the menu entry finds its icon (0s) /home/runner/.local/opt/hush/icons/256.png
+ok   the ad blocker runs (0s) 
+ok   real websites open (6s) [('https://example.com/', 'Example Domain', 1.4), ('https://github.com/', 'GitHub · Change is constant. GitHub keep', 1.2), ('https://www.wikipedia.org/', 'Wikipedia', 0.4), ('https://www.youtube.com/', 'YouTube', 1.2), ('https://teams.microsoft.com/v2/', 'Microsoft Teams', 1.6)]
+ok   settings, menu and memory (1s) 1624 MB, 14 processes
+ok   no errors from Hush itself (0s) 
+ok   updates itself and opens again (11s) replaced after 6s, tabs back: 7
+ok   data moves over from Wren (8s) 
+0 failed

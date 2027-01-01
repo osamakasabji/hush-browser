@@ -1,0 +1,136 @@
+[2650] Sandbox: CanCreateUserNamespace() unshare(CLONE_NEWPID): EPERM
+1798818601609	Marionette	INFO	Listening on port 2828
+JavaScript warning: moz-src:///browser/components/search/SearchUIUtils.sys.mjs, line 110: unreachable code after return statement
+[Child 2877, MediaDecoderStateMachine #1] WARNING: Decoder=7f2761ff2b00 state=DECODING_METADATA Decode metadata failed, shutting down decoder: file checkouts/gecko/dom/media/MediaDecoderStateMachine.cpp:341
+[Child 2877, MediaDecoderStateMachine #1] WARNING: Decoder=7f2761ff2b00 Decode error: NS_ERROR_DOM_MEDIA_METADATA_ERR (0x806e0006): file checkouts/gecko/dom/media/MediaDecoderStateMachineBase.cpp:170
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 6452: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 6452 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://github.githubassets.com/assets/app-runtime-e9becb12d6cc28eb.js, line 2: Script terminated by timeout at:
+774609/<@https://github.githubassets.com/assets/app-runtime-e9becb12d6cc28eb.js:2:104502
+
+JavaScript warning: https://teams.microsoft.com/v2/, line 23: Script terminated by timeout at:
+persistDiagnosticsAsPreviousSessionLogs@https://teams.microsoft.com/v2/:23:188257
+294898/eP/<@https://teams.microsoft.com/v2/:23:186377
+R@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:98550
+479346/e/</ty/</O/<@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:14112
+366013/e/</e.preparePayload@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:101595
+n@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:187409
+O@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:14079
+479346/e/</ty/</<@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:14717
+h@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:92908
+479346/e/</ty/<@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:14257
+h@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:92908
+ty@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:12502
+479346/e/</tm/<@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:11281
+h@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:92908
+tm@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:10811
+479346/e/</e[em]@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:15867
+n@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:187409
+eE@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:18586
+479346/t/e2</e.flush@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:23902
+n@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:187409
+276034/e/</ex/<@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:114340
+iterate@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:94687
+ex@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:114288
+n@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:183:187409
+sendSingleEvent@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/86170-ce998a907f3b1ee2.js:1:4395
+processQueueAsync@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/86170-ce998a907f3b1ee2.js:1:4291
+
+JavaScript warning: <anonymous code>, line 2107: Script terminated by timeout at:
+apply@<anonymous code>:2107:13
+reflect@<anonymous code>:2072:35
+editInboundObjectFn/<@<anonymous code>:1006:24
+apply@<anonymous code>:2107:20
+reflect@<anonymous code>:2072:35
+editInboundObjectFn/<@<anonymous code>:1006:24
+apply@<anonymous code>:2107:20
+reflect@<anonymous code>:2072:35
+editInboundObjectFn/<@<anonymous code>:1006:24
+apply@<anonymous code>:2107:20
+reflect@<anonymous code>:2072:35
+editInboundObjectFn/<@<anonymous code>:1006:24
+apply@<anonymous code>:2107:20
+reflect@<anonymous code>:2072:35
+editInboundObjectFn/<@<anonymous code>:1006:24
+apply@<anonymous code>:2107:20
+Va@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:7943:351
+N@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:8025:419
+Z4a@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:5614:268
+Utb/<@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:8955:214
+g.yc/<@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:1755:77
+g.A.publish@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:7182:298
+publish@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:8116:235
+publish@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:8115:231
+Jq@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:9909:488
+os@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:4976:249
+wca@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:9906:401
+g.A.publish@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:7182:298
+Wza@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:2447:45
+publish@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:7357:1151
+Sl@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:5880:65
+du@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:4207:183
+cda@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:8856:388
+g.A.publish@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:7182:298
+Wza@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:2447:45
+publish@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:7357:1151
+zh@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:6247:272
+Dh@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:481:451
+updateVideoData@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:8159:6
+FS/a.state.j[b]@https://www.youtube.com/s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js:4582:43
+TKE/<@https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.base_module_set.en_US.7y4BxdKEazE.2021.O/am=AAAAAAABAAAABEBq/d=1/br=1/rs=AGKMywH5pdHvUYL1lefT0oT82eURe28Dng/m=base:3865:46
+watchNextDataChanged_/<@https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.base_module_set.en_US.7y4BxdKEazE.2021.O/am=AAAAAAABAAAABEBq/d=1/exm=base/ed=1/br=1/rs=AGKMywH5pdHvUYL1lefT0oT82eURe28Dng/m=late,app:12526:203
+
+1798818612546	Marionette	INFO	Stopped listening on port 2828
+Done. Hush is in your applications menu. You can delete the folder you ran this from.
+1798818617896	Marionette	INFO	Listening on port 2828
+1798818621647	Marionette	INFO	Stopped listening on port 2828
+[3787] Sandbox: CanCreateUserNamespace() unshare(CLONE_NEWPID): EPERM
+1798818624680	Marionette	INFO	Listening on port 2828
+1798818624725	Marionette	INFO	Stopped listening on port 2828
+WARNING: A blocker encountered an error while we were waiting.
+          Blocker:  maybeInstallBuiltinAddon: default-theme@mozilla.org
+          Phase: quit-application
+          State: (none)
+WARNING: Error: XPIProvider can't start bootstrap scope for default-theme@mozilla.org after shutdown was already granted
+WARNING: startup@resource://gre/modules/addons/XPIProvider.sys.mjs:2197:17
+_install@resource://gre/modules/addons/XPIProvider.sys.mjs:2282:18
+install@resource://gre/modules/addons/XPIProvider.sys.mjs:2271:17
+_activateAddon@resource://gre/modules/addons/XPIInstall.sys.mjs:5037:23
+observe@resource://gre/modules/AsyncShutdown.sys.mjs:588:17
+adopt/leave/f/<@resource:///modules/WrenPages.sys.mjs:22:223
+
+JavaScript error: resource://gre/modules/addons/XPIProvider.sys.mjs, line 2197: Error: XPIProvider can't start bootstrap scope for default-theme@mozilla.org after shutdown was already granted
+JavaScript error: resource://gre/modules/addons/XPIProvider.sys.mjs, line 2197: Error: XPIProvider can't start bootstrap scope for default-theme@mozilla.org after shutdown was already granted
+JavaScript error: resource://gre/modules/addons/XPIProvider.sys.mjs, line 2197: Error: XPIProvider can't start bootstrap scope for default-theme@mozilla.org after shutdown was already granted
+1798818624953	Marionette	INFO	Listening on port 2828
+1798818628662	Marionette	INFO	Stopped listening on port 2828

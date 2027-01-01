@@ -1,0 +1,9 @@
+ok   installs and starts (27s) ['4.2.13', '162.0.2', 'WINNT', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0', 'Hush', 'C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Hush']
+ok   the ad blocker runs (1s) 
+ok   real websites open (12s) [('https://example.com/', 'Example Domain', 4.4), ('https://github.com/', 'GitHub · Change is constant. GitHub keep', 1.7), ('https://www.wikipedia.org/', 'Wikipedia', 1.9), ('https://www.youtube.com/', 'YouTube', 1.7), ('https://teams.microsoft.com/v2/', 'Microsoft Teams', 2.1)]
+ok   settings, menu and memory (2s) 1992 MB, 15 processes
+ok   no errors from Hush itself (0s) 
+ok   updates itself and opens again (22s) replaced after 16s, tabs back: 7
+ok   data moves over from Wren (9s) 
+ok   uninstalls cleanly (12s) nothing left
+0 failed

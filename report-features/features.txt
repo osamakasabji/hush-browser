@@ -1,0 +1,49 @@
+first start 3.4 s
+  ok   everything moves over from Wren 2
+  ok   the engine names itself Firefox, and Google is the only search
+  ok   sizes and order of the toolbar
+  ok   close button on the right of every tab, always there
+  ok   bookmarks bar shows folders and pages, opens them
+  ok   save a bookmark, pick a folder, edit, remove
+  ok   bookmarks page: rename, move, delete and undo, new folder
+  ok   history list and page, remove one
+  ok   downloads: list, pause, continue, clear
+  ok   passwords fill in without a click, latest account first
+  ok   password offered after signing in, and not when switched off
+  ok   passwords page: show, edit, copy, delete, import
+  ok   settings change what they say
+  ok   menu, zoom, tab search, reopen
+  ok   translate a word or a selection, in a bubble, without a website
+  ok   new tab and start page are completely empty
+       address bar 1012 of 1280, gaps [0, 0, 0, 0, 0, 1, 1, 0, 0, 0]
+  ok   no gaps around the address bar
+  ok   websites may ask for notifications, and the connection starts only then
+       ['drmContentDisabled', ['Enable DRM']]
+  ok   a protected video offers to switch on playback
+       tab menu: ['New Tab to Right', '-', 'Add Split View', 'Add Tab to New Group', 'Move to New Window', '-', 'Reload Tab', 'Duplicate Tab', 'Pin Tab', 'Mute Tab', '-', 'Close Tab', 'Close Other Tabs', 'Close Tabs to Right']
+  ok   right-click menus on the bars, no customize mode
+  ok   the window buttons keep the Windows icon font
+  ok   screenshot: choose, whole page, saved
+  ok   split screen
+  ok   choosing what to share
+  ok   unused tabs go to sleep, the last five stay, typed text comes back
+  ok   private window keeps to itself
+       one switch: 8 ms
+  ok   speed: twelve tabs, switching between them
+  ok   Mac shortcuts: Command, not Control
+  ok   the engine menus open Wren pages
+  ok   Alt+Tab moves through the tabs, and can be switched off
+       'Photos\nMemory: 25 MB, shared with 1 other tab'
+  ok   resting on a tab shows its memory
+       sent: {'text': ['La casa <b> & más'], 'source_lang': 'ES', 'target_lang': 'EN-US'}
+  ok   translating with Google, Microsoft or DeepL, and falling back
+  ok   an added extension gets a button beside the shield, and may act as a proxy
+       Proton before, after, settings left, blocker kept: [1, 0, 0, True]
+second start 1.9 s
+  ok   tabs, bookmarks and toolbar are back after a restart
+  ok   the phishing list is on after a restart, and only added once
+  ok   the VPN button is gone after an update, and the toolbar is whole
+  ok   starting on the settings page shows Wren's own
+  ok   no errors from Wren itself
+servers the program asked for by itself: ['aus5.mozilla.org', 'cdn.jsdelivr.net', 'ciscobinary.openh264.org', 'content-signature-2.cdn.mozilla.net', 'curbengh.github.io', 'firefox-settings-attachments.cdn.mozilla.net', 'firefox.settings.services.mozilla.com', 'malware-filter.gitlab.io', 'pgl.yoyo.org', 'phishing-filter.pages.dev', 'publicsuffix.org', 'push.services.mozilla.com', 'raw.githubusercontent.com', 'ublockorigin.github.io', 'ublockorigin.pages.dev', 'versioncheck-bg.addons.mozilla.org']
+38 passed, 0 failed

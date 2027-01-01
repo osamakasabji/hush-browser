@@ -1,0 +1,8 @@
+ok   installs and starts (3s) ['4.2.13', '162.0.2', 'Darwin', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0', 'Hush', '/Applications/Hush.app']
+ok   the ad blocker runs (0s) 
+ok   real websites open (8s) [('https://example.com/', 'Example Domain', 0.9), ('https://github.com/', 'GitHub · Change is constant. GitHub keep', 3.9), ('https://www.wikipedia.org/', 'Wikipedia', 0.5), ('https://www.youtube.com/', 'YouTube', 1.0), ('https://teams.microsoft.com/v2/', 'Microsoft Teams', 1.4)]
+ok   settings, menu and memory (1s) 1899 MB, 14 processes
+ok   no errors from Hush itself (0s) 
+ok   updates itself and opens again (47s) replaced after 3s, tabs back: 7
+ok   data moves over from Wren (9s) 
+0 failed

@@ -1,0 +1,78 @@
+Dynamically enable window occlusion 0
+1798818585874	Marionette	INFO	Listening on port 2828
+JavaScript warning: moz-src:///browser/components/search/SearchUIUtils.sys.mjs, line 110: unreachable code after return statement
+[ERROR shell_windows::taskbar] Error checking whether the current app is pinned to the taskbar: GetExePaths(Os { code: 2, kind: NotFound, message: "The system cannot find the file specified." })
+[ERROR shell_windows::taskbar] Error checking whether the current app is pinned to the taskbar: GetExePaths(Os { code: 2, kind: NotFound, message: "The system cannot find the file specified." })
+[Child 8900, MediaDecoderStateMachine #1] WARNING: Decoder=214326f2d00 Decode error: NS_ERROR_DOM_MEDIA_NOT_SUPPORTED_ERR (0x806e0003) - Utility MF Media Engine CDM only support for media engine playback: file checkouts\gecko\dom\media\MediaDecoderStateMachineBase.cpp:170
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval, line 5832: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/SrE9lmNHZRUHZAIpC3zluyiNxq2GZclQpTUpAPOey1Y.js line 2 > eval line 5832 > eval line 1 > eval line 1 > eval, line 1: WebGPU is disabled. Search for `WEBGPU` in `about:support` for details
+JavaScript warning: https://github.githubassets.com/assets/app-runtime-e9becb12d6cc28eb.js, line 2: Script terminated by timeout at:
+774609/<@https://github.githubassets.com/assets/app-runtime-e9becb12d6cc28eb.js:2:104502
+
+JavaScript warning: moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/contentscript.js, line 274: Script terminated by timeout at:
+sendAsync@moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/contentscript.js:274:5
+
+JavaScript error: undefined, line 0: Error: An unexpected error occurred
+1798818605385	Marionette	INFO	Stopped listening on port 2828
+JavaScript warning: moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/s14e-serializer.js, line 394: Script terminated by timeout at:
+denseArrayBufferToStr@moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/s14e-serializer.js:394:22
+_serialize@moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/s14e-serializer.js:671:15
+_serialize@moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/s14e-serializer.js:691:19
+_serialize@moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/s14e-serializer.js:707:23
+serialize@moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/s14e-serializer.js:1089:15
+serializeAsync@moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/s14e-serializer.js:1145:12
+compress@moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/cachestorage.js:98:34
+set@moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/cachestorage.js:174:35
+assetCacheWrite@moz-extension://1d7aa647-99fd-4bc8-bb60-42b4c4893064/js/assets.js:764:24
+
+JavaScript error: , line 0: NetworkError: AutoCancel
+JavaScript error: , line 0: NetworkError: AutoCancel
+Crash Annotation GraphicsCriticalError: |[G0][GFX1-]: VideoBridgeParent receives IPC close with reason=AbnormalShutdown (t=20.6932) [GFX1-]: VideoBridgeParent receives IPC close with reason=AbnormalShutdown
+Dynamically enable window occlusion 0
+1798818628114	Marionette	INFO	Listening on port 2828
+1798818628361	Marionette	INFO	Stopped listening on port 2828
+WARNING: A blocker encountered an error while we were waiting.
+          Blocker:  maybeInstallBuiltinAddon: default-theme@mozilla.org
+          Phase: quit-application
+          State: (none)
+WARNING: Error: XPIProvider can't start bootstrap scope for default-theme@mozilla.org after shutdown was already granted
+WARNING: startup@resource://gre/modules/addons/XPIProvider.sys.mjs:2197:17
+_install@resource://gre/modules/addons/XPIProvider.sys.mjs:2282:18
+install@resource://gre/modules/addons/XPIProvider.sys.mjs:2271:17
+_activateAddon@resource://gre/modules/addons/XPIInstall.sys.mjs:5037:23
+observe@resource://gre/modules/AsyncShutdown.sys.mjs:588:17
+adopt/leave/f/<@resource:///modules/WrenPages.sys.mjs:22:223
+
+JavaScript error: resource://gre/modules/addons/XPIProvider.sys.mjs, line 2197: Error: XPIProvider can't start bootstrap scope for default-theme@mozilla.org after shutdown was already granted
+JavaScript error: resource://gre/modules/addons/XPIProvider.sys.mjs, line 2197: Error: XPIProvider can't start bootstrap scope for default-theme@mozilla.org after shutdown was already granted
+JavaScript error: resource://gre/modules/addons/XPIProvider.sys.mjs, line 2197: Error: XPIProvider can't start bootstrap scope for default-theme@mozilla.org after shutdown was already granted
+JavaScript error: resource://gre/modules/Prompter.sys.mjs, line 1241: Component returned failure code: 0x8046001e [nsIWindowWatcher.openWindow]
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: CompositorBridgeChild receives IPC close with reason=AbnormalShutdown (t=0.935757) [GFX1-]: CompositorBridgeChild receives IPC close with reason=AbnormalShutdown

@@ -1,0 +1,114 @@
+2027-01-01 15:49:20.746 Firefox GPU Helper[1207:6961] Failure on line 688 in function id scheduleApplicationNotification(LSNotificationCode, NSWorkspaceNotificationCenter *): noErr == _LSModifyNotification(notificationID, 1, &code, 0, NULL, NULL, NULL)
+2027-01-01 15:49:20.862 Firefox GPU Helper[1207:6975] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2027-01-01 15:49:20.862 Firefox GPU Helper[1207:6961] Error received in message reply handler: Connection invalid
+1798818561122	Marionette	INFO	Listening on port 2828
+Crash Annotation GraphicsCriticalError: |[G0][GFX1-]: Failed GL context creation for WebRender: 0 (t=0.606129) [GFX1-]: Failed GL context creation for WebRender: 0
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true (t=1.26034) [GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true (t=1.26034) |[1][GFX1-]: Fallback WR to SW-WR (t=1.26057) [GFX1-]: Fallback WR to SW-WR
+JavaScript warning: moz-src:///browser/components/search/SearchUIUtils.sys.mjs, line 110: unreachable code after return statement
+sysctlbyname for kern.hv_vmm_present failed with status -1JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval, line 5123: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://www.google.com/js/th/kv5RSc10uL9AthgHmHysrecEYZ-3l0uTJypWFR33gL8.js line 2 > eval line 5123 > eval line 1 > eval line 1 > eval, line 1: unreachable code after return statement
+JavaScript warning: https://github.githubassets.com/assets/96683-4e0d0bbb3a2d927d.js, line 13: Script terminated by timeout at:
+Y@https://github.githubassets.com/assets/96683-4e0d0bbb3a2d927d.js:13:7654
+d@https://github.githubassets.com/assets/core-ecc944df721024a4.js:139:4644
+767524/<@https://github.githubassets.com/assets/core-ecc944df721024a4.js:139:5039
+
+JavaScript warning: <anonymous code>, line 243: Script terminated by timeout at:
+apply@<anonymous code>:243:10
+editObj@<anonymous code>:987:32
+editInboundObjectFn/<@<anonymous code>:1000:41
+apply@<anonymous code>:2107:20
+U5L@https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.base_module_set.en_US.7y4BxdKEazE.2021.O/am=AAAAAAAgAAAABEBq/d=1/br=1/rs=AGKMywF3s3NnBAwDQKzXgo3gk7F-VfvVAw/m=base:1069:129
+sendAndWrite@https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.base_module_set.en_US.7y4BxdKEazE.2021.O/am=AAAAAAAgAAAABEBq/d=1/br=1/rs=AGKMywF3s3NnBAwDQKzXgo3gk7F-VfvVAw/m=base:3236:6
+sendAndWrite@https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.base_module_set.en_US.7y4BxdKEazE.2021.O/am=AAAAAAAgAAAABEBq/d=1/br=1/rs=AGKMywF3s3NnBAwDQKzXgo3gk7F-VfvVAw/m=base:3345:174
+k@https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.base_module_set.en_US.7y4BxdKEazE.2021.O/am=AAAAAAAgAAAABEBq/d=1/br=1/rs=AGKMywF3s3NnBAwDQKzXgo3gk7F-VfvVAw/m=base:3353:182
+ctL/<@https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.base_module_set.en_US.7y4BxdKEazE.2021.O/am=AAAAAAAgAAAABEBq/d=1/br=1/rs=AGKMywF3s3NnBAwDQKzXgo3gk7F-VfvVAw/m=base:3355:23
+
+JavaScript warning: https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js, line 208: Script terminated by timeout at:
+o@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1060468
+139814/t.prototype._innerSubscribe/u<@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1026368
+779597/t.prototype.unsubscribe@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1030232
+c@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1031516
+779597/t.prototype.unsubscribe@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1030408
+598473/t.prototype.unsubscribe@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1028002
+48979/t.prototype.unsubscribe@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1040435
+c@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1031516
+779597/t.prototype.unsubscribe@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1030408
+598473/t.prototype.unsubscribe@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1028002
+598473/t.prototype._complete@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1028261
+598473/t.prototype.complete@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1027897
+598473/t.prototype._complete@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1028237
+598473/t.prototype.complete@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1027897
+139814/t.prototype.complete/<@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1025663
+a@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1061033
+139814/t.prototype.complete@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/412089-5f6c34fd3451e45a.js:208:1025558
+894415/cleanup/<@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/async-entry-a70defd02166a95e.js:91:16023
+cleanup@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/async-entry-a70defd02166a95e.js:91:16010
+cleanup@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/async-entry-a70defd02166a95e.js:91:33971
+removeActiveWindowById@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/async-entry-a70defd02166a95e.js:91:39842
+v6@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/async-entry-a70defd02166a95e.js:63:310029
+894415/bF/<@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/async-entry-a70defd02166a95e.js:85:32888
+run@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/async-entry-a70defd02166a95e.js:85:48573
+p@https://teams.public.onecdn.static.microsoft/teams-modular-packages/hashed-assets/async-entry-a70defd02166a95e.js:85:32642
+
+1798818609015	Marionette	INFO	Stopped listening on port 2828
+2027-01-01 15:50:16.544 Firefox GPU Helper[2341:11976] Failure on line 688 in function id scheduleApplicationNotification(LSNotificationCode, NSWorkspaceNotificationCenter *): noErr == _LSModifyNotification(notificationID, 1, &code, 0, NULL, NULL, NULL)
+_LSOpenURLsWithCompletionHandler() failed with error -128.
+2027-01-01 15:50:16.602 Firefox GPU Helper[2341:11989] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2027-01-01 15:50:16.602 Firefox GPU Helper[2341:11976] Error received in message reply handler: Connection invalid
+1798818616751	Marionette	INFO	Listening on port 2828
+Crash Annotation GraphicsCriticalError: |[G0][GFX1-]: Failed GL context creation for WebRender: 0 (t=0.505889) [GFX1-]: Failed GL context creation for WebRender: 0
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true (t=0.897074) [GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true (t=0.897074) |[1][GFX1-]: Fallback WR to SW-WR (t=0.897356) [GFX1-]: Fallback WR to SW-WR
+1798818617916	Marionette	INFO	Stopped listening on port 2828
+JavaScript warning: moz-extension://496c8dda-03c2-460d-b28b-2789322dce3e/js/static-filtering-parser.js, line 997: Script terminated by timeout at:
+astFromTemplate@moz-extension://496c8dda-03c2-460d-b28b-2789322dce3e/js/static-filtering-parser.js:997:26
+astFromTemplate@moz-extension://496c8dda-03c2-460d-b28b-2789322dce3e/js/static-filtering-parser.js:992:27
+astFromTemplate@moz-extension://496c8dda-03c2-460d-b28b-2789322dce3e/js/static-filtering-parser.js:992:27
+parse@moz-extension://496c8dda-03c2-460d-b28b-2789322dce3e/js/static-filtering-parser.js:888:35
+µb.compileFilters@moz-extension://496c8dda-03c2-460d-b28b-2789322dce3e/js/storage.js:1111:16
+µb.getCompiledFilterList@moz-extension://496c8dda-03c2-460d-b28b-2789322dce3e/js/storage.js:1037:34
+
+2027-01-01 15:50:21.200 Firefox GPU Helper[2400:12634] Failure on line 688 in function id scheduleApplicationNotification(LSNotificationCode, NSWorkspaceNotificationCenter *): noErr == _LSModifyNotification(notificationID, 1, &code, 0, NULL, NULL, NULL)
+2027-01-01 15:50:21.246 Firefox GPU Helper[2400:12645] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2027-01-01 15:50:21.246 Firefox GPU Helper[2400:12634] Error received in message reply handler: Connection invalid
+1798818621460	Marionette	INFO	Listening on port 2828
+1798818621505	Marionette	INFO	Stopped listening on port 2828
+2027-01-01 15:50:21.848 Firefox GPU Helper[2407:12789] Failure on line 688 in function id scheduleApplicationNotification(LSNotificationCode, NSWorkspaceNotificationCenter *): noErr == _LSModifyNotification(notificationID, 1, &code, 0, NULL, NULL, NULL)
+2027-01-01 15:50:21.891 Firefox GPU Helper[2407:12800] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2027-01-01 15:50:21.891 Firefox GPU Helper[2407:12789] Error received in message reply handler: Connection invalid
+1798818621995	Marionette	INFO	Listening on port 2828
+Crash Annotation GraphicsCriticalError: |[G0][GFX1-]: Failed GL context creation for WebRender: 0 (t=0.34846) [GFX1-]: Failed GL context creation for WebRender: 0
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true (t=0.631416) [GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true (t=0.631416) |[1][GFX1-]: Fallback WR to SW-WR (t=0.631582) [GFX1-]: Fallback WR to SW-WR
+1798818625936	Marionette	INFO	Stopped listening on port 2828

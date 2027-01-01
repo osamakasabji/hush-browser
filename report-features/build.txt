@@ -1,0 +1,74 @@
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+/tmp/rc/rcodesign: OK
+verified win64/en-US/Firefox Setup 162.0.2.exe 5c5920bc40f1bc130adfefa1a97ccf39153f9fac7ebcacbb40788f605a7d7b93
+verified linux-x86_64/en-US/firefox-162.0.2.tar.xz 3d49013a713e8b3d17782bfc691fc1990f8a29b95c6548b6916b9c7a15106a31
+verified mac/en-US/Firefox 162.0.2.dmg ee89a010cdb8febbc9883fa48b690f5c301971a0ea40050920242a50bacb62e6
+['Driver Descriptor Map (DDM : 0)', 'Apple (Apple_partition_map : 1)', 'Macintosh (Apple_Driver_ATAPI : 2)', 'Mac_OS_X (Apple_HFSX : 3)', ' (Apple_Free : 4)']
+blocks {'0x1', '0xffffffff', '0x2', '0x80000008'}
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536
+
+Scanning the drive for archives:
+1 file, 583050240 bytes (557 MiB)
+
+Extracting archive: /tmp/tmpytvk0g7y/disk.img
+--
+Path = /tmp/tmpytvk0g7y/disk.img
+Type = APM
+Physical Size = 583050240
+Cluster Size = 512
+
+Everything is Ok
+
+Files: 4
+Size:       583049728
+Compressed: 583050240
+ 
+['Macintosh.Apple_Driver_ATAPI', 'Mac_OS_X.Apple_HFSX', '3.Apple_Free', 'Apple.Apple_partition_map'] /tmp/tmpytvk0g7y/x/Mac_OS_X.Apple_HFSX
+) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536
+
+Scanning the drive for archives:
+1 file, 583008256 bytes (556 MiB)
+
+Extracting archive: /tmp/tmpytvk0g7y/x/Mac_OS_X.Apple_HFSX
+--
+Path = /tmp/tmpytvk0g7y/x/Mac_OS_X.Apple_HFSX
+Type = HFS
+Physical Size = 583008256
+Method = HFS+
+Cluster Size = 4096
+Free Space = 11194368
+Created = 2026-12-18 16:32:33
+Modified = 2026-12-18 16:32:33
+
+
+Sub items Errors: 1
+
+Archives with Errors: 1
+
+Sub items Errors: 1
+ ERROR: Dangerous link path was ignored : Firefox/[] : /Applications
+
+['/x/in/Firefox', '/x/in/Firefox/Firefox.app', '/x/in/Firefox/.background', '/x/in/Firefox/Firefox.app:com.apple.application-instance', '/x/in/Firefox/.VolumeIcon.icns', '/x/in/Firefox/.DS_Store', '/x/in/Firefox/Firefox.app/Contents', '/x/in/Firefox/Firefox.app/Contents/Resources', '/x/in/Firefox/Firefox.app/Contents/_CodeSignature', '/x/in/Firefox/Firefox.app/Contents/Library', '/x/in/Firefox/Firefox.app/Contents/Frameworks', '/x/in/Firefox/Firefox.app/Contents/MacOS']
+built out-lin
+resources ok
+{0: b'Hush', 8: b'Hush', 16: b'hush', 24: b'162.0.2', 32: b'20270101154156', 40: b'{ec8030f7-c20a-464f-9b0e-13a3a9e97384}', 80: b'', 96: b'Firefox', 120: b''}
+built out-win
+expected from Windows itself: advapi32.dll avrt.dll bcp47langs.dll bcrypt.dll bcryptprimitives.dll cfgmgr32.dll combase.dll comdlg32.dll coremessaging.dll credui.dll crypt32.dll d3d11.dll d3dcompiler_47.dll dbghelp.dll dcomp.dll dhcpcsvc.dll dnsapi.dll dwmapi.dll dxgi.dll gdi32.dll hid.dll imm32.dll iphlpapi.dll kernel32.dll ktmw32.dll mf.dll mfplat.dll mscms.dll msi.dll msimg32.dll ncrypt.dll netapi32.dll ninput.dll ntdll.dll ole32.dll oleacc.dll oleaut32.dll profapi.dll propsys.dll rometadata.dll rpcrt4.dll secur32.dll setupapi.dll shcore.dll shell32.dll shlwapi.dll uiautomationcore.dll urlmon.dll user32.dll userenv.dll uxtheme.dll version.dll windowscodecs.dll winhttp.dll wininet.dll winmm.dll winspool.drv wintrust.dll ws2_32.dll wsock32.dll wtsapi32.dll xmllite.dll
+missing libraries: none | missing functions: 0
+[{0: 'Hush', 8: 'Hush', 16: 'hush', 24: '162.0.2', 32: '20270101154156', 40: '{ec8030f7-c20a-464f-9b0e-13a3a9e97384}', 64: '162.0.2', 72: '162.0.2', 80: '', 96: 'Firefox', 104: '', 112: ''}, {0: 'Hush', 8: 'Hush', 16: 'hush', 24: '162.0.2', 32: '20270101154156', 40: '{ec8030f7-c20a-464f-9b0e-13a3a9e97384}', 64: '162.0.2', 72: '162.0.2', 80: '', 96: 'Firefox', 104: '', 112: ''}]
+built out-mac/Hush.app/Contents/Resources
